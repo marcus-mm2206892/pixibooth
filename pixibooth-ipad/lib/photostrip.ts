@@ -1,4 +1,4 @@
-// Photo frame geometry (2×6-inch strips and the 3×4-inch FOUNDATION DAY card),
+// Photo frame geometry (2×6-inch strips and the 3×4-inch PIXI QUAD card),
 // the frame artwork and the single compositing function used for the on-screen
 // previews and the PNG.
 
@@ -95,17 +95,16 @@ const POCKET_ID_LAYOUT: StripLayout = {
 };
 
 /**
- * FOUNDATION DAY: 3×4 in, four photos in a 2×2 grid, 900×1200 px at 300 px/in.
+ * PIXI QUAD (id "foundation-day"; formerly the FOUNDATION DAY event frame):
+ * 3×4 in, four photos in a 2×2 grid, 900×1200 px at 300 px/in.
  *
- * Artwork: assets/photo frames/foundation day.svg (the supplied file, unchanged).
- * public/strips/foundation-day.png is that SVG rasterized at 900×1200 with only its
- * four placeholder photos removed (same reason as the strips: canvas can't reliably
- * draw image-embedding SVGs on iPad Safari).
+ * Artwork: assets/photo frames/pixipocket 2x2.jpeg (the supplied file, unchanged).
+ * public/strips/foundation-day.png is that artwork with only its four placeholder
+ * photos removed, registered so its photo windows sit exactly on the slots below.
  *
- * The SVG's viewBox is 204.75 × 278.25, 1.8% narrower than 3:4. Rather than stretch
- * it, it is scaled uniformly to the full 1200 px height and centered, leaving ~8.5 px
- * of the frame's own white at each side. Everything below is measured in viewBox
- * units and mapped through that same transform (`fdX` / `fdY`).
+ * Geometry is kept in the original frame's units (viewBox 204.75 × 278.25, scaled
+ * uniformly to the full 1200 px height and centered, ~8.5 px white each side) and
+ * mapped through that transform (`fdX` / `fdY`).
  */
 const FD_VIEWBOX = { w: 204.75, h: 278.250005 };
 const FD_SCALE = 1200 / FD_VIEWBOX.h;
@@ -165,7 +164,7 @@ export type TemplateStyle = {
   hex: string;
   /** CSS background of the picker swatch. */
   swatch: string;
-  /** Pixel-font lines drawn on the swatch instead of the selection star, e.g. ["FND", "DAY"]. */
+  /** Pixel-font lines drawn on the swatch instead of the selection star, e.g. ["PIXI", "QUAD"]. */
   swatchText?: readonly [string, string];
   /** Small tag over the swatch, e.g. "LIMITED" for event frames. */
   badge?: string;
@@ -242,13 +241,12 @@ export const TEMPLATES: Record<TemplateColor, TemplateStyle> = {
   },
   "foundation-day": {
     id: "foundation-day",
-    label: "FOUNDATION DAY",
+    label: "Pixi Quad",
     print: "3×4",
     hex: "#FFFFFF",
-    // Navy tile with "FND / DAY" in the pixel font (see StyleScreen).
+    // Navy tile with "PIXI / QUAD" in the pixel font (see StyleScreen).
     swatch: "#263A5B",
-    swatchText: ["FND", "DAY"],
-    badge: "LIMITED",
+    swatchText: ["PIXI", "QUAD"],
     src: "/strips/foundation-day.png",
     dateInk: "#263A5B",
     dark: true,
@@ -445,7 +443,7 @@ export async function renderStrip(
 
 /**
  * The downloadable PNG: 600×1800 for the color strips, the artwork's native 1044×3132
- * for Pocket ID, 900×1200 (3×4 in at 300 px/in) for FOUNDATION DAY.
+ * for Pocket ID, 900×1200 (3×4 in at 300 px/in) for PIXI QUAD.
  */
 export async function renderStripPng(options: Omit<RenderStripOptions, "width">): Promise<Blob> {
   const width = TEMPLATES[options.template].layout.exportWidth;

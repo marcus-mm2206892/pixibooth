@@ -50,10 +50,10 @@ export const FILTERS: Record<PhotoFilter, FilterInfo> = {
     // The live preview runs the same WebGL pipeline as the saved photo.
     live: { css: "none", gpu: true },
   },
-  // Built into the FOUNDATION DAY frame only; never offered in the picker.
+  // Built into the PIXI QUAD frame only; never offered in the picker.
   "foundation-day-blue": {
     id: "foundation-day-blue",
-    label: "Foundation Day Blue",
+    label: "Pixi Quad Blue",
     description: "Built-in blue duotone",
     // Same lookup table as the saved photo, as an SVG filter (exact, not an approximation).
     live: { css: `url(#${FOUNDATION_DAY_SVG_ID})` },
